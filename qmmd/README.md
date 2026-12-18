@@ -19,6 +19,12 @@ The minimum requirements to compile & run qmmd are:
 * Compile-time: Rust v1.88 or later, pkg-config and libudev development packages
 * Runtime: Linux kernel v6.8 or later to report most usage stats
 
+If you want to report all availabe stats, you need:
+
+* Run qmmd as root
+* perf PMU enabled in your Linux kernel to report engine usage and frequency (with driver options) and Intel iGPU power
+* If perf PMU is not enabled, loading the msr module will allow Intel iGPU power reporting as a fallback
+
 ## How to install it
 
 The recommendation is to install qmmd using cargo. If you want to install
