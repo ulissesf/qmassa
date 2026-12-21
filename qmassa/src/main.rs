@@ -40,10 +40,6 @@ pub struct CliArgs {
     #[arg(short, long, default_value = "1500")]
     ms_interval: u64,
 
-    /// Maximum height in rows for the TUI stats chart [default: 20]
-    #[arg(short = 'H', long)]
-    chart_height: Option<u16>,
-
     /// Number of stats updates/iterations
     #[arg(short, long, default_value = "-1")]
     nr_iterations: i32,
@@ -51,6 +47,10 @@ pub struct CliArgs {
     /// Show all DRM clients [default: only active]
     #[arg(short, long, action = ArgAction::SetTrue)]
     all_clients: bool,
+
+    /// Maximum height in rows for the TUI stats chart
+    #[arg(short = 'H', long, default_value = "19")]
+    chart_height: u16,
 
     /// Group DRM client stats by PID [default: split by DRM minor & client ID]
     #[arg(short, long, action = ArgAction::SetTrue)]
