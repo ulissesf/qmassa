@@ -1349,8 +1349,9 @@ impl MainScreen
     fn render_drm_device(&self, dinfo: &AppDataDeviceState,
         tstamps: &VecDeque<u128>, frame: &mut Frame, area: Rect)
     {
+        let chart_height = self.model.borrow().args().chart_height;
         let [dev_blk_area, clis_blk_area] = Layout::vertical([
-            Constraint::Max(26),
+            Constraint::Max(chart_height + 7),
             Constraint::Min(5),
         ]).areas(area);
 

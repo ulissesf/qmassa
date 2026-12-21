@@ -48,6 +48,10 @@ pub struct CliArgs {
     #[arg(short, long, action = ArgAction::SetTrue)]
     all_clients: bool,
 
+    /// Maximum height in rows for the TUI stats chart
+    #[arg(short = 'H', long, default_value = "19")]
+    chart_height: u16,
+
     /// Group DRM client stats by PID [default: split by DRM minor & client ID]
     #[arg(short, long, action = ArgAction::SetTrue)]
     group_by_pid: bool,
