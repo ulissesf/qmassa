@@ -40,6 +40,10 @@ pub struct CliArgs {
     #[arg(short, long, default_value = "1500")]
     ms_interval: u64,
 
+    /// Maximum height in rows for the TUI stats chart [default: 20]
+    #[arg(short = 'H', long)]
+    chart_height: Option<u16>,
+
     /// Number of stats updates/iterations
     #[arg(short, long, default_value = "-1")]
     nr_iterations: i32,
