@@ -602,6 +602,10 @@ impl DrmDevices
             let pdev = d.parent().unwrap();
             let sysname = pdev.sysname().to_str().unwrap().to_string();
 
+            if sysname.contains("display-subsystem") {
+                continue;
+            }
+
             if !dev_slots.is_empty() &&
                 !dev_slots.iter().any(|&ds| ds == sysname) {
                 continue;
