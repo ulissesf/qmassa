@@ -26,6 +26,8 @@ use amdgpu::DrmDriverAmdgpu;
 mod nvidia;
 #[cfg(feature = "nvidia")]
 use nvidia::DrmDriverNvidia;
+mod panthor;
+use panthor::DrmDriverPanthor;
 
 
 pub trait DrmDriver
@@ -104,6 +106,7 @@ const ALL_DRIVERS: &[(&str, DrvNewFunc)] = &[
     ("i915", DrmDriveri915::from),
     ("amdgpu", DrmDriverAmdgpu::from),
     ("xe-vfio-pci", DrmDriverXeVfio::from),
+    ("panthor", DrmDriverPanthor::from),
 ];
 
 pub fn driver_from(qmd: &DrmDeviceInfo,
